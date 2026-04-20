@@ -1,3 +1,6 @@
 package com.bluevault.contract;
 
-// Shared contract placeholder
+@FunctionalInterface
+public interface MenuAction {
+    void execute();
+}

@@ -1,17 +1,30 @@
 package com.bluevault.transaction;
 
-private static void viewTransactions() {
-    System.out.println("\n===== TRANSACTION HISTORY =====");
-    String[] history = userAccount.getHistory(); //gets transaction history array in account constructor (change if necessary)
-    int count = userAccount.getHistorySize();  // gets how many transactions have been made in the account(change if necessary)
+public class ViewTransaction {
 
-    if (count == 0) {
-        System.out.println("No transactions found for this account.");
-    } else {
-       
-        for (int i = 0; i < count; i++) { // Display
-            System.out.println("[" + (i + 1) + "] " + history[i]);
-        }
+    public void display(String[] history, int count, boolean hasAccount) {
+        System.out.println(render(history, count, hasAccount));
     }
-    System.out.println("===============================");
+
+    public String render(String[] history, int count, boolean hasAccount) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("===== TRANSACTION HISTORY =====\n");
+
+        if (!hasAccount) {
+            builder.append("Error: No account found.\n");
+        } else if (count == 0) {
+            builder.append("No transactions found for this account.\n");
+        } else {
+            for (int index = 0; index < count && index < history.length; index++) {
+                builder.append('[')
+                    .append(index + 1)
+                    .append("] ")
+                    .append(history[index])
+                    .append('\n');
+            }
+        }
+
+        builder.append("===============================");
+        return builder.toString();
+    }
 }

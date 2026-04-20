@@ -1,31 +1,45 @@
 package com.bluevault.withdraw;
 
+import java.util.Locale;
+
 public class Withdraw {
     private double balance;
+    private String statusMessage;
 
-    public Withdraw(double balance){
+    public Withdraw(double balance) {
         this.balance = balance;
+        this.statusMessage = "";
     }
 
-    public double withdraw(double amount){
-        if (amount <= 0){
-            System.out.println("Error: Amount must be bigger than 0");
-            return balance;
+    public boolean withdraw(double amount) {
+        if (amount <= 0) {
+            statusMessage = "Error: Amount must be greater than 0.";
+            return false;
         }
 
         if (amount > balance) {
-            System.out.println("Error: Insufficient balance. Your current balance is " + balance);
-            return balance;
+            statusMessage = String.format(
+                Locale.US,
+                "Error: Insufficient balance. Your current balance is P%.2f",
+                balance
+            );
+            return false;
         }
 
-        balance = balance - amount;
-        System.out.println("Withdrawal Successfull. Your new balance is " + balance);
+        balance -= amount;
+        statusMessage = String.format(
+            Locale.US,
+            "Withdrawal successful. Your new balance is P%.2f",
+            balance
+        );
+        return true;
+    }
+
+    public double getBalance() {
         return balance;
     }
 
-       public double getBalance(){
-        return balance;
-       }
-        
-} 
-// Assigned to Ava
+    public String getStatusMessage() {
+        return statusMessage;
+    }
+}

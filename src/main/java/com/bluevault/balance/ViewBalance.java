@@ -1,11 +1,23 @@
 package com.bluevault.balance;
 
-private static void ViewBalance() {
-   if (userAccount != null) { // if walay account di mag run
-        System.out.println("\n----------------------------");
-        System.out.println("Current Account Balance: P" + userAccount.getBalance()); // when getting balance on account constructor(change if necessary)
-        System.out.println("----------------------------");
-    } else {
-        System.out.println("Error: No account found.");
+import java.util.Locale;
+
+public class ViewBalance {
+
+    public void display(String accountName, double balance, boolean hasAccount) {
+        System.out.println(render(accountName, balance, hasAccount));
+    }
+
+    public String render(String accountName, double balance, boolean hasAccount) {
+        if (!hasAccount) {
+            return "Error: No account found.";
+        }
+
+        return String.format(
+            Locale.US,
+            "===== CURRENT BALANCE =====%nAccount Name: %s%nCurrent Account Balance: P%.2f%n===========================",
+            accountName,
+            balance
+        );
     }
 }

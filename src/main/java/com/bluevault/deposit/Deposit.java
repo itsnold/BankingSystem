@@ -1,7 +1,5 @@
 package com.bluevault.deposit;
 
-// Assigned to Rovid
-
 public class Deposit {
 
     private double currentBalance;
@@ -11,16 +9,15 @@ public class Deposit {
     }
 
     public double applyDeposit(double depositAmount) {
+        if (depositAmount <= 0) {
+            return currentBalance;
+        }
+
         currentBalance += depositAmount;
-        logTransaction(depositAmount);
         return currentBalance;
     }
 
     public double getCurrentBalance() {
         return currentBalance;
-    }
-
-    private void logTransaction(double depositAmount) {
-        System.out.println(String.format("Transaction recorded: +%.2f", depositAmount));
     }
 }
