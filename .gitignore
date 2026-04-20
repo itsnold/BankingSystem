@@ -1,2 +1,11 @@
 docs
 specs.md
+JAVAFX_RUN.md
+appdoc.md
+.gradle/
+app/build/
+build/
+dist/build/
+out/
+*.class
+bluevault-report-*.txt

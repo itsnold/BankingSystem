@@ -1,0 +1,20 @@
+plugins {
+    id 'base'
+}
+
+group = 'com.bluevault'
+version = '1.0.0'
+
+subprojects {
+    apply plugin: 'base'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+tasks.register('dist') {
+    group = 'distribution'
+    description = 'Builds a local runtime image for BlueVault.'
+    dependsOn(':app:jpackageImage')
+}
